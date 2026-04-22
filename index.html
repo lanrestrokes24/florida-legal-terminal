@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BACS Diagnostic Legal Terminal | Florida</title>
+    <style>
+        :root {
+            --legal-navy: #0F172A;
+            --legal-silver: #94A3B8;
+            --legal-accent: #C2410C; /* Urgent Burnt Orange */
+            --bg: #F8FAFC;
+            --text: #1E293B;
+            --border: #CBD5E1;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .terminal-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 550px;
+            overflow: hidden;
+            border-top: 5px solid var(--legal-accent);
+        }
+
+        .terminal-header {
+            background-color: var(--legal-navy);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .terminal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .terminal-header p {
+            margin: 10px 0 0;
+            font-size: 14px;
+            color: var(--legal-silver);
+            font-weight: 500;
+        }
+
+        .terminal-body {
+            padding: 40px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            font-size: 11px;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+
+        .question-block {
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .question-block.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-label {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            color: var(--legal-navy);
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px 24px;
+            margin-bottom: 14px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 16px;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            border-color: var(--legal-accent);
+            background-color: #FFF7ED;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .action-btn {
+            background-color: var(--legal-accent);
+            color: white;
+            border: none;
+            padding: 20px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #9A3412;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: #F1F5F9;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--legal-navy);
+            background-color: white;
+        }
+
+        .certainty-badge {
+            background: #F1F5F9;
+            color: #475569;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            border-left: 4px solid var(--legal-navy);
+            display: flex;
+            align-items: center;
+        }
+
+        .certainty-badge svg {
+            margin-right: 12px;
+            color: var(--legal-navy);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <h2>Legal Certainty Terminal</h2>
+            <p>Florida Case Evaluation Phase 1.0</p>
+        </div>
+        
+        <div class="terminal-body">
+            
+            <!-- Step 1: Diagnosis -->
+            <div class="question-block active" id="step1">
+                <div class="step-indicator">
+                    <span>Diagnosis (D)</span>
+                    <span>1 / 3</span>
+                </div>
+                <div class="question-label">What is the nature of the incident?</div>
+                <button class="option-btn" onclick="nextStep(2)">Motor Vehicle Accident</button>
+                <button class="option-btn" onclick="nextStep(2)">Slip, Trip, or Fall</button>
+                <button class="option-btn" onclick="nextStep(2)">Medical Malpractice / Injury</button>
+                <button class="option-btn" onclick="nextStep(2)">Wrongful Death</button>
+            </div>
+
+            <!-- Step 2: Feasibility -->
+            <div class="question-block" id="step2">
+                <div class="step-indicator">
+                    <span>Feasibility (F)</span>
+                    <span>2 / 3</span>
+                </div>
+                <div class="question-label">Did the incident occur within the State of Florida in the last 24 months?</div>
+                <button class="option-btn" onclick="nextStep(3)">Yes, within Florida</button>
+                <button class="option-btn" onclick="nextStep(3)">No, occurred outside Florida</button>
+                <button class="option-btn" onclick="nextStep(3)">Unsure of jurisdiction</button>
+            </div>
+
+            <!-- Step 3: Proof / Action -->
+            <div class="question-block" id="step3">
+                <div class="step-indicator">
+                    <span>Action (A)</span>
+                    <span>3 / 3</span>
+                </div>
+                
+                <div class="certainty-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span><strong>Initial Assessment:</strong> Case matches high-priority profile. Triage complete.</span>
+                </div>
+
+                <div class="question-label">Where should we send your Case Confirmation & Booking link?</div>
+                
+                <div class="input-group">
+                    <input type="text" class="input-field" placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <input type="email" class="input-field" placeholder="Direct Email Address">
+                </div>
+                <div class="input-group">
+                    <input type="tel" class="input-field" placeholder="Best Phone Number (For SMS Triage)">
+                </div>
+                
+                <button class="action-btn" onclick="complete()">Secure My Certainty Call</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.question-block').forEach(block => {
+                block.classList.remove('active');
+            });
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        function complete() {
+            alert('BACS Legal Trigger: "Secure My Certainty Call". \n\nInstead of a 24-hour callback wait, the victim has just been triaged, validated, and secured an appointment in under 60 seconds.');
+        }
+    </script>
+</body>
+</html>
